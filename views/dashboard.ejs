@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Task Manager Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <%- include('partials/sidebar', { user: user, currentPage: currentPage }) %>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">☰</button>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="page-title-section">
+          <h1>Dashboard</h1>
+          <p class="page-subtitle">Welcome back, <strong><%= user.username %></strong>!</p>
+        </div>
+        
+        <div class="top-bar-actions">
+          <div class="user-info">
+            <div class="user-avatar">
+              <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <div class="user-details">
+              <div class="user-name"><%= user.username %></div>
+              <div class="user-role"><%= user.role %></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Page Content -->
+      <div class="content-wrapper">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <span>📝</span>
+            </div>
+            <div class="stat-label">Total Tasks</div>
+            <div class="stat-value"><%= stats.totalTasks %></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <span>✓</span>
+            </div>
+            <div class="stat-label">Completed</div>
+            <div class="stat-value"><%= stats.completedTasks %></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon warning">
+              <span>⏳</span>
+            </div>
+            <div class="stat-label">Pending</div>
+            <div class="stat-value"><%= stats.pendingTasks %></div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon danger">
+              <span>📁</span>
+            </div>
+            <div class="stat-label">Categories</div>
+            <div class="stat-value"><%= stats.totalCategories %></div>
+          </div>
+        </div>
+        
+        <!-- Recent Tasks -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Tasks</h2>
+            <a href="/tasks" class="btn btn-primary btn-small">View All</a>
+          </div>
+          <div class="card-body">
+            <% if (recentTasks && recentTasks.length > 0) { %>
+              <div class="tasks-grid">
+                <% recentTasks.forEach(task => { %>
+                  <div class="task-card <%= task.status %>">
+                    <div class="task-header">
+                      <h3 class="task-title"><%= task.title %></h3>
+                      <span class="task-status <%= task.status %>"><%= task.status %></span>
+                    </div>
+                    
+                    <% if (task.description) { %>
+                      <p class="task-description"><%= task.description.substring(0, 100) %><%= task.description.length > 100 ? '...' : '' %></p>
+                    <% } %>
+                    
+                    <div class="task-meta">
+                      <% if (task.category) { %>
+                        <span class="task-category">📁 <%= task.category.name %></span>
+                      <% } %>
+                      
+                      <% if (user.role === 'admin' && task.createdBy) { %>
+                        <span>👤 <%= task.createdBy.username %></span>
+                      <% } %>
+                      
+                      <span>📅 <%= new Date(task.createdAt).toLocaleDateString() %></span>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="empty-state">
+                <div class="empty-state-icon">📝</div>
+                <h3 class="empty-state-title">No tasks yet</h3>
+                <p class="empty-state-text">Create your first task to get started!</p>
+                <a href="/tasks/add" class="btn btn-primary">Create Task</a>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

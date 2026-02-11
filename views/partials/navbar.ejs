@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - Navbar</title>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/tasks" class="navbar-brand">📋 TaskManager</a>
+      
+      <button class="navbar-toggle" onclick="toggleMenu()">☰</button>
+      
+      <ul class="navbar-menu" id="navbarMenu">
+        <% if (typeof user !== 'undefined' && user) { %>
+          <!-- Logged in user -->
+          <% if (user.role === 'admin') { %>
+            <!-- Admin menu -->
+            <li><a href="/tasks" class="navbar-link">My Tasks</a></li>
+            <li><a href="/tasks" class="navbar-link">All User Tasks</a></li>
+            <li><a href="/tasks/add" class="navbar-link">Add Task</a></li>
+            <li><a href="/categories" class="navbar-link">Manage Categories</a></li>
+            <li><a href="/logout" class="navbar-link">Logout (Admin)</a></li>
+          <% } else { %>
+            <!-- Regular user menu -->
+            <li><a href="/tasks" class="navbar-link">My Tasks</a></li>
+            <li><a href="/tasks/add" class="navbar-link">Add Task</a></li>
+            <li><a href="/logout" class="navbar-link">Logout</a></li>
+          <% } %>
+        <% } else { %>
+          <!-- Not logged in -->
+          <li><a href="/login" class="navbar-link">Login</a></li>
+          <li><a href="/register" class="navbar-link">Register</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('navbarMenu');
+      menu.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= category ? 'Edit Category' : 'Add Category' %> - Task Manager Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <%- include('partials/sidebar', { user: user, currentPage: 'categories' }) %>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">☰</button>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="page-title-section">
+          <h1><%= category ? 'Edit Category' : 'Create New Category' %></h1>
+          <p class="page-subtitle"><%= category ? 'Update category details' : 'Add a new category' %></p>
+        </div>
+        
+        <div class="top-bar-actions">
+          <a href="/categories" class="btn btn-secondary btn-small">← Back to Categories</a>
+          <div class="user-info">
+            <div class="user-avatar">
+              <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <div class="user-details">
+              <div class="user-name"><%= user.username %></div>
+              <div class="user-role"><%= user.role %></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Page Content -->
+      <div class="content-wrapper">
+        <div style="max-width: 600px; margin: 0 auto;">
+          <div class="card">
+            <div class="card-body">
+              <!-- Display error message -->
+              <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+              <% } %>
+
+              <!-- Display success message -->
+              <% if (success) { %>
+                <div class="alert alert-success"><%= success %></div>
+              <% } %>
+
+              <form action="<%= category ? '/categories/edit/' + category._id : '/categories/add' %>" method="POST">
+                <div class="form-group">
+                  <label for="name" class="form-label">Category Name *</label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    class="form-input" 
+                    placeholder="Enter category name"
+                    value="<%= category ? category.name : '' %>"
+                    required
+                  >
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                  <button type="submit" class="btn btn-primary">
+                    <%= category ? '💾 Update Category' : '➕ Create Category' %>
+                  </button>
+                  <a href="/categories" class="btn btn-secondary">Cancel</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

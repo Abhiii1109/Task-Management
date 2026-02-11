@@ -1,0 +1,49 @@
+<div class="task-card <%= task.status %>">
+  <div class="task-header">
+    <div>
+      <h3 class="task-title"><%= task.title %></h3>
+      <span class="task-status <%= task.status %>"><%= task.status %></span>
+    </div>
+  </div>
+
+  <% if (task.description) { %>
+    <p class="task-description"><%= task.description %></p>
+  <% } %>
+
+  <div class="task-meta">
+    <% if (task.category) { %>
+      <span class="task-category">📁 <%= task.category.name %></span>
+    <% } %>
+    
+    <% if (user.role === 'admin' && task.createdBy) { %>
+      <span>👤 <%= task.createdBy.username %></span>
+    <% } %>
+    
+    <span>📅 <%= new Date(task.createdAt).toLocaleDateString() %></span>
+  </div>
+
+  <div class="task-actions">
+    <!-- Toggle Status -->
+    <form action="/tasks/toggle/<%= task._id %>" method="POST" style="display: inline;">
+      <% if (task.status === 'pending') { %>
+        <button type="submit" class="btn btn-success btn-small">✓ Mark Complete</button>
+      <% } else { %>
+        <button type="submit" class="btn btn-secondary btn-small">↺ Mark Pending</button>
+      <% } %>
+    </form>
+
+    <!-- Edit Task -->
+    <a href="/tasks/edit/<%= task._id %>" class="btn btn-primary btn-small">✎ Edit</a>
+
+    <!-- Delete Task -->
+    <form action="/tasks/delete/<%= task._id %>" method="POST" style="display: inline;">
+      <button 
+        type="submit" 
+        class="btn btn-danger btn-small"
+        onclick="return confirm('Are you sure you want to delete this task?')"
+      >
+        🗑 Delete
+      </button>
+    </form>
+  </div>
+</div>

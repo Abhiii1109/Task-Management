@@ -1,0 +1,72 @@
+<aside class="sidebar">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <a href="/dashboard" class="sidebar-brand">
+      <span>📋</span>
+      <span>TaskManager Pro</span>
+    </a>
+  </div>
+  
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar-nav">
+    <% if (user.role === 'admin') { %>
+      <!-- Admin Navigation -->
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <a href="/dashboard" class="nav-link <%= currentPage === 'dashboard' ? 'active' : '' %>">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="/tasks" class="nav-link <%= currentPage === 'tasks' ? 'active' : '' %>">
+          <span class="nav-icon">✓</span>
+          <span>My Tasks</span>
+        </a>
+      </div>
+      
+      <div class="nav-section">
+        <div class="nav-section-title">Management</div>
+        <a href="/tasks" class="nav-link">
+          <span class="nav-icon">👥</span>
+          <span>All User Tasks</span>
+        </a>
+        <a href="/categories" class="nav-link <%= currentPage === 'categories' ? 'active' : '' %>">
+          <span class="nav-icon">📁</span>
+          <span>Categories</span>
+        </a>
+        <a href="/users" class="nav-link <%= currentPage === 'users' ? 'active' : '' %>">
+          <span class="nav-icon">👤</span>
+          <span>User Management</span>
+        </a>
+      </div>
+    <% } else { %>
+      <!-- Regular User Navigation -->
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <a href="/dashboard" class="nav-link <%= currentPage === 'dashboard' ? 'active' : '' %>">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="/tasks" class="nav-link <%= currentPage === 'tasks' ? 'active' : '' %>">
+          <span class="nav-icon">✓</span>
+          <span>My Tasks</span>
+        </a>
+        <a href="/tasks/add" class="nav-link">
+          <span class="nav-icon">➕</span>
+          <span>Add Task</span>
+        </a>
+      </div>
+    <% } %>
+    
+    <div class="nav-section">
+      <div class="nav-section-title">Account</div>
+      <a href="/dashboard/profile" class="nav-link <%= currentPage === 'profile' ? 'active' : '' %>">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+      <a href="/logout" class="nav-link">
+        <span class="nav-icon">🚪</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+</aside>

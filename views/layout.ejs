@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' - ' : '' %>Task Manager Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <%- include('partials/sidebar', { user: user, currentPage: currentPage || '' }) %>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">☰</button>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="page-title-section">
+          <h1><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Dashboard' %></h1>
+          <% if (typeof pageSubtitle !== 'undefined') { %>
+            <p class="page-subtitle"><%= pageSubtitle %></p>
+          <% } %>
+        </div>
+        
+        <div class="top-bar-actions">
+          <div class="user-info">
+            <div class="user-avatar">
+              <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <div class="user-details">
+              <div class="user-name"><%= user.username %></div>
+              <div class="user-role"><%= user.role %></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Page Content -->
+      <div class="content-wrapper">
+        <%- body %>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Container (will be created by JS) -->
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+</body>
+</html>
